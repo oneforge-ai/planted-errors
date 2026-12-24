@@ -72,6 +72,9 @@ differs. The files are `scores-2/score2-py.tsv` and `scores-2/score2-sh.tsv`.
   last 7 runs (B, Sonnet, E12 to E17 and E19) had a new folder below `/tmp`, and
   no parent folder held the errors. `run.json` has this as
   `parent_folder_had_the_errors`.
+- The author of the runs moved these last 7 runs to the new folder by hand
+  during the runs. The published `run2.py` cannot do this, because it takes one
+  folder for all runs. This repository has no record of the exact steps.
 - For this reason, a script read all 275 tool calls of the 64 runs. 17 calls
   used a path outside of the folder of the run, for example a new folder below
   `/tmp`, to check a suite there. Claude Code denied all 17. No call that ran named a path outside

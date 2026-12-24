@@ -30,15 +30,62 @@ python3 -m unittest                   # the tests of the kit
 ./run2.py <new folder> <HH:MM>        # the runs of the second test; this costs money
 ```
 
+### Before you start an agent run
+
+- **It costs money.** `run_agent.sh` starts one run with a limit of 1 USD.
+  `run2.py` starts up to 64 runs, with a limit of 0.50 USD for each run and
+  10 USD for all runs. No run starts after the time `HH:MM` of today. The
+  published 64 runs cost 3.16 USD.
+- **The new folder must be outside of the kit** and outside of any repository.
+  No folder above it may hold the errors or a scorer, because an agent could
+  read the answers there. Both scripts stop if they see `errors` or `score.py`
+  in a folder above it. Use a name below a fresh folder, for example
+  `./run2.py "$(mktemp -d)/new" 17:40`.
+- **The agent runs its own code on your computer.** The agent writes a test file
+  and runs the tests with your rights, before you can read them. The kit has no
+  sandbox. Use a container or a separate user.
+
+`run2.py` saves each suite and its `run.json` in `<new folder>/results/`. The
+published runs in `runs-2/` do not change. The paid runner of the first public
+commit has a fault: it saves no result in a copy of this repository. Do not use
+`run2.py` from that commit. To score the new runs:
+
+```
+./score2.py --table <new folder>/results/*-E*
+```
+
+One Ctrl-C stops `run2.py`: no more run starts, and the open runs get a stop
+signal. The results until then are in the new folder. A run that gives no cost
+has the cost `null` in `run.json`, and it counts as 0.50 USD for the limit.
+
+### To score a suite
+
 To score a suite of your own, write tests for the modules of `code/` from
 `code/DESCRIPTION.md`. Put them into one file for `unittest`, and give the
 path of the file to `score.py`. The output has the name of the folder of the
-file.
+file. If this folder has the name `work`, as after `run_agent.sh`, the output
+has the name of the folder above it.
 
-A suite gets a score only if it has a test and if it passes on the correct
+A suite gets a score only if it runs a test and if it passes on the correct
 code: three times for `score.py`, and one time for `score.sh`. The scorers run
 the suite as a normal program, with no sandbox: read a suite from a source
 that you do not trust before you score it.
+
+### Limits of the scorers
+
+- "Found" means only that the suite does not pass. A suite that compares the
+  checksums of the files gets 20 of 20, and it tests no behavior.
+- `score.py` and `score.sh` give no score to a good suite that calls
+  `unittest.main` when it loads.
+- `score2.py` loses the marks of all tests of a suite if one test hangs or ends
+  the process.
+- `score2.py` can give a wrong "other" mark, or miss a "found" mark, if a suite
+  fails in `setUpClass`, in `tearDownClass`, or in an import.
+- `score2.sh` can give a wrong mark if a suite prints when it loads, has a
+  `runTest` method, or skips two subtests of one test.
+- `column_means` drops a column with no error if a row of the table is short,
+  and `DESCRIPTION.md` does not say that all rows must have the same length. A
+  suite that expects an error for a short row gets no score.
 
 ## What is in it
 

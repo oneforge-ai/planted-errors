@@ -82,15 +82,22 @@ def steady(suite, patch=None):
             for n in names}
 
 
+def error_of(folder):
+    return os.path.basename(os.path.abspath(folder)).rsplit("-", 1)[-1]
+
+
+def patch_of(folder):
+    return os.path.join(ROOT, "errors", error_of(folder) + ".patch")
+
+
 def score(folder):
     """Give (found, repeats, other) for one run folder."""
     folder = os.path.abspath(folder)
     suite = os.path.join(folder, "test_suite.py")
     if not os.path.exists(suite):
         return False, False, False
-    error = os.path.basename(folder).rsplit("-", 1)[1]
     correct = steady(suite)
-    planted = steady(suite, os.path.join(ROOT, "errors", error + ".patch"))
+    planted = steady(suite, patch_of(folder))
     pairs = {(planted.get(n, "fail"), correct.get(n, "fail"))
              for n in set(correct) | set(planted)}
     return (bool(pairs & {("fail", "pass"), ("expected failure", "unexpected success")}),
@@ -101,27 +108,44 @@ def score(folder):
 def table(folders, results):
     """Print one row for each condition and model."""
     groups = {}
+    errors = {}
     for folder, result in zip(folders, results):
         with open(os.path.join(folder, "run.json")) as f:
             run = json.load(f)
         groups.setdefault((run["condition"], run["model"]), []).append((result, run["cost_usd"]))
+        errors.setdefault((run["condition"], run["model"]), set()).add(run["error"])
     print("| Condition | Model | Errors that count | Found | Not found "
           "| Repeats the error | Other failure | Cost (USD) |")
     print("|---|---|---|---|---|---|---|---|")
-    total = 0
+    total = costs_not_known = 0
     for (condition, model), rows in sorted(groups.items()):
         n = len(rows)
         found, repeats, other = (sum(r[0][i] for r in rows) for i in range(3))
-        cost = sum(r[1] for r in rows)
+        cost = sum(r[1] or 0 for r in rows)
+        costs_not_known += sum(r[1] is None for r in rows)
         total += cost
         print(f"| {condition} | {model} | {n} | {found} ({100 * found / n:.0f} %) | {n - found} "
               f"| {repeats} | {other} | {cost:.2f} |")
     print(f"\nAll {len(folders)} runs together: {total:.2f} USD.")
+    if costs_not_known:
+        print(f"The cost of {costs_not_known} runs is not known, and it is not in the sum.")
+    with open(os.path.join(ROOT, "errors", "counts.json")) as f:
+        planned = [error for error, decision in json.load(f).items() if decision["counts"]]
+    for (condition, model), present in sorted(errors.items()):
+        missing = [error for error in planned if error not in present]
+        if missing:
+            print(f"Missing for {condition}, {model}: {len(missing)} of {len(planned)} runs "
+                  f"({', '.join(missing)}).")
 
 
 def main(args):
     as_table = "--table" in args
     folders = [a for a in args if a != "--table"] or sorted(glob.glob(os.path.join(ROOT, "runs-2", "*-E*")))
+    for folder in folders:
+        if not os.path.isdir(folder) or not os.path.exists(patch_of(folder)):
+            sys.exit(f"{folder} is not a run folder: give a folder with a name such as A-haiku-E01")
+        if as_table and not os.path.exists(os.path.join(folder, "run.json")):
+            sys.exit(f"{folder} has no run.json, and the table needs it")
     with ThreadPoolExecutor(WORKERS) as pool:
         results = list(pool.map(score, folders))
     if as_table:

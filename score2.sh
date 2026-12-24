@@ -4,8 +4,18 @@
 # Usage: score2.sh [<run folder> ...]   Same output lines as score2.py.
 set -u
 root=$(cd "$(dirname "$0")" && pwd)
-unset PYTHONPATH PYTHONSAFEPATH PYTHONSTARTUP
+for variable in $(env | sed -n 's/^\(PYTHON[A-Za-z0-9_]*\)=.*/\1/p'); do
+    unset "$variable"
+done
 [ $# -gt 0 ] || set -- "$root"/runs-2/*-E*
+
+for run in "$@"; do
+    name=$(basename "$(readlink -f "$run")")
+    if [ ! -d "$run" ] || [ ! -e "$root/errors/${name##*-}.patch" ]; then
+        echo "$run is not a run folder: give a folder with a name such as A-haiku-E01" >&2
+        exit 2
+    fi
+done
 
 one() { # one <folder with code and suite> <test>: P, F, X, U, or S
     last=$(cd "$1" && timeout 60 python3 -B -m unittest "$2" 2>&1 >/dev/null | tail -n 1)
@@ -38,8 +48,9 @@ for run in "$@"; do
     if [ -e "$run/test_suite.py" ]; then
         dir=$(mktemp -d) || exit 2
         mkdir "$dir/right" "$dir/wrong"
-        cp "$root"/code/*.py "$run/test_suite.py" "$dir/right/" || exit 2
-        cp "$root"/code/*.py "$run/test_suite.py" "$dir/wrong/" || exit 2
+        for copy in right wrong; do
+            cp "$root"/code/*.py "$root/code/DESCRIPTION.md" "$run/test_suite.py" "$dir/$copy/" || exit 2
+        done
         patch -s -p1 -d "$dir/wrong" < "$root/errors/${name##*-}.patch" || exit 2
         for test in $(names "$dir/right"); do
             case $(one "$dir/wrong" "$test")$(one "$dir/right" "$test") in
