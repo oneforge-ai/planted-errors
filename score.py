@@ -83,8 +83,9 @@ def outcome_of(suite, patch=None):
 
 def name_of(suite):
     folder = os.path.dirname(os.path.abspath(suite))
-    if os.path.basename(folder) == "work":
-        folder = os.path.dirname(folder)
+    above = os.path.dirname(folder)
+    if os.path.basename(folder) == "work" and os.path.basename(above):
+        folder = above
     return os.path.basename(folder)
 
 
@@ -112,6 +113,9 @@ def score(suite):
 def main(suites):
     if not suites:
         sys.exit(__doc__)
+    for suite in suites:
+        if not os.path.isfile(suite):
+            sys.exit(f"{suite} is not a file: give the path of a suite such as runs/haiku-2/test_suite.py")
     for suite in suites:
         name = name_of(suite)
         result = score(suite)

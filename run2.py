@@ -11,6 +11,7 @@ Give these folders to score2.py. The published runs in runs-2/ do not change.
 
 One Ctrl-C stops the open runs, saves what they have, and starts no more run.
 A run that gives no cost counts as its full limit for the limit of all runs.
+If an agent fails, its cause is in the output, and the exit code is 1.
 """
 import json
 import os
@@ -28,6 +29,8 @@ MODELS = ["claude-haiku-5-5", "claude-sonnet-5-6"]
 AT_THE_SAME_TIME = 10
 LIMIT_ALL = 10.0  # USD
 LIMIT_ONE = 0.5   # USD
+HOW_TO_REPEAT = ("To repeat them, correct the cause and start run2.py again with a new folder. "
+                 "It then repeats all runs, and this costs money.")
 
 lock = threading.Condition()
 spent = 0.0
@@ -62,6 +65,17 @@ def complete_rows_of(path):
             if isinstance(row, dict):
                 rows.append(row)
     return rows
+
+
+def failed(run):
+    return bool(run.get("exit_code") or run.get("is_error") or run.get("result") is None)
+
+
+def cause_of(last, err):
+    with open(err, errors="replace") as f:
+        text = (last.get("result") if last.get("is_error") else None) or f.read()
+    lines = [line.strip() for line in str(text).splitlines() if line.strip()]
+    return lines[-1] if lines else f"no message, the result is {last.get('subtype') or 'absent'}"
 
 
 def take_a_place(name, last_start):
@@ -169,12 +183,17 @@ def one_run(folder, last_start, number, condition, model, error):
         "module_changed": condition == "A" and (not os.path.exists(source) or read(source) != given),
         "last_answer": last.get("result"),
     }
+    if failed(run):
+        run["cause"] = cause_of(last, os.path.join(top, "err.txt"))
     with open(os.path.join(target, "run.json"), "w") as f:
         json.dump(run, f, indent=1)
         f.write("\n")
     print(f"{name}: {run['result'] or 'no result'}, exit code {exit_code}, suite {run['suite']}, "
           f"{'cost not known' if cost is None else str(run['cost_usd']) + ' USD'}, "
           f"{run['seconds']} s, all runs {spent:.2f} USD", flush=True)
+    if failed(run):
+        print(f"{name}: failed or stopped, {run['cause']}. See err.txt and out.jsonl in {top}", flush=True)
+    return failed(run)
 
 
 def last_start_today(text):
@@ -194,6 +213,9 @@ def check_the_place(folder):
         if (parent / "errors").exists() or (parent / "score.py").exists():
             sys.exit(f"{parent} holds the errors or a scorer, and an agent could read them. "
                      "Use a new folder outside of the kit. No run started.")
+    if Path(folder).resolve().parent == Path(ROOT).resolve().parent:
+        sys.exit(f"{folder} is beside the kit, and an agent could find the errors from there. "
+                 "Use a name below a different folder. No run started.")
     if os.path.lexists(folder):
         sys.exit(f"{folder} exists. Give the name of a new folder. No run started.")
 
@@ -227,12 +249,16 @@ def main(folder, last_start_text):
             stop_all_agents(signal.SIGKILL)
     pool.shutdown(cancel_futures=True)
     failures = [job.exception() for job in jobs if not job.cancelled() and job.exception()]
+    failed_runs = sum(bool(job.result()) for job in jobs if not job.cancelled() and not job.exception())
     for failure in failures:
         print(f"a run stopped with {failure!r}", flush=True)
     print(f"{len(os.listdir(results))} of {len(plan())} runs have a result in {results}", flush=True)
+    if failed_runs:
+        print(f"{failed_runs} of them failed or stopped, and score2.py --table counts them in no row. "
+              + HOW_TO_REPEAT, flush=True)
     if stopped:
         sys.exit(130)
-    if failures:
+    if failures or failed_runs:
         sys.exit(1)
 
 

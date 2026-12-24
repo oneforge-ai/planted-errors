@@ -79,6 +79,9 @@ differs. The files are `scores-2/score2-py.tsv` and `scores-2/score2-sh.tsv`.
   used a path outside of the folder of the run, for example a new folder below
   `/tmp`, to check a suite there. Claude Code denied all 17. No call that ran named a path outside
   of its folder, and no call named the folder of the errors.
+- One agent of condition B wrote its own version of the module from the short
+  description, ran its tests on it, and deleted it (B, Sonnet, E14). A search of
+  the tool calls of the 32 runs of condition B found no other such run.
 - Claude Code denied 75 calls in total. 44 of them ran Python in a way that the
   rules did not allow, 29 wrote the suite with `cat`, and 2 wrote a file outside
   of the folder.

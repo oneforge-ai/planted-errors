@@ -14,6 +14,10 @@ The limits: the code is short, an agent wrote the code and the errors, and the
 samples are small (7 runs and 64 runs). `RESULT.md` and `RESULT-2.md` have
 the numbers, the method, and the full lists of limits.
 
+Do you compare Claude Haiku and Claude Sonnet for unit tests? The page
+[Claude Haiku vs Sonnet: unit test generation](docs/claude-haiku-vs-sonnet-unit-tests.md)
+has the errors that each model found, the cost, and the commands that show it.
+
 ## Use
 
 It needs Python 3.12, `git`, `patch`, and a Linux shell with the GNU tools. It
@@ -36,7 +40,8 @@ python3 -m unittest                   # the tests of the kit
   `run2.py` starts up to 64 runs, with a limit of 0.50 USD for each run and
   10 USD for all runs. No run starts after the time `HH:MM` of today. The
   published 64 runs cost 3.16 USD.
-- **The new folder must be outside of the kit** and outside of any repository.
+- **The new folder must be outside of the kit**, not beside it, and outside of
+  any repository.
   No folder above it may hold the errors or a scorer, because an agent could
   read the answers there. Both scripts stop if they see `errors` or `score.py`
   in a folder above it. Use a name below a fresh folder, for example
@@ -58,6 +63,11 @@ One Ctrl-C stops `run2.py`: no more run starts, and the open runs get a stop
 signal. The results until then are in the new folder. A run that gives no cost
 has the cost `null` in `run.json`, and it counts as 0.50 USD for the limit.
 
+After a failed run, `run2.py` prints the cause and the folder of its files, and
+its exit code is not 0. The table counts a failed or stopped run in no row: a
+line below the table gives its error and its cause. A line with "Missing" names
+the planned runs that have no folder, also for a group with no run at all.
+
 ### To score a suite
 
 To score a suite of your own, write tests for the modules of `code/` from
@@ -76,13 +86,20 @@ that you do not trust before you score it.
 - "Found" means only that the suite does not pass. A suite that compares the
   checksums of the files gets 20 of 20, and it tests no behavior.
 - `score.py` and `score.sh` give no score to a good suite that calls
-  `unittest.main` when it loads.
+  `unittest.main` when it loads, that skips a subtest in each of its tests, or
+  that needs more than 60 seconds. `score.sh` does not say the cause.
+- A suite that imports the modules with the path of `code/` tests the correct
+  code each time, and it gets 0 of 20. Import them by name, with no path.
+- `score2.py` with no `--table`, and `score2.sh`, say "not-found" for a failed
+  run with no suite.
 - `score2.py` loses the marks of all tests of a suite if one test hangs or ends
-  the process.
+  the process, or if the suite needs more than 60 seconds. It can then also add
+  a wrong "other" mark.
 - `score2.py` can give a wrong "other" mark, or miss a "found" mark, if a suite
   fails in `setUpClass`, in `tearDownClass`, or in an import.
-- `score2.sh` can give a wrong mark if a suite prints when it loads, has a
-  `runTest` method, or skips two subtests of one test.
+- `score2.sh` can give a wrong mark if a suite prints when it loads or when it
+  ends, has a `runTest` method or a `load_tests` function, skips a subtest, or
+  has a test that needs an earlier test.
 - `column_means` drops a column with no error if a row of the table is short,
   and `DESCRIPTION.md` does not say that all rows must have the same length. A
   suite that expects an error for a short row gets no score.
@@ -104,6 +121,7 @@ that you do not trust before you score it.
 - `run2.py`, `score2.py`, and `score2.sh`: the runs and the two scorers of the
   second test.
 - `runs-2/` and `scores-2/`: the suites and the scores of the second test.
+- `docs/`: one page that compares the two models, with the numbers of both tests.
 
 ## What public tools do, and what this kit does differently
 

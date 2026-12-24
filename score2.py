@@ -19,6 +19,9 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, ROOT)
+import run2
+
 TIMES = 3
 TIMEOUT = 60
 WORKERS = 8
@@ -109,30 +112,40 @@ def table(folders, results):
     """Print one row for each condition and model."""
     groups = {}
     errors = {}
+    failures = {}
+    total = costs_not_known = 0
     for folder, result in zip(folders, results):
         with open(os.path.join(folder, "run.json")) as f:
             run = json.load(f)
-        groups.setdefault((run["condition"], run["model"]), []).append((result, run["cost_usd"]))
-        errors.setdefault((run["condition"], run["model"]), set()).add(run["error"])
+        group = (run["condition"], run["model"])
+        errors.setdefault(group, set()).add(run["error"])
+        total += run["cost_usd"] or 0
+        costs_not_known += run["cost_usd"] is None
+        if run2.failed(run):
+            cause = f"exit code {run.get('exit_code')}: {run.get('cause', 'see last_answer in its run.json')}"
+            failures.setdefault((*group, cause), []).append(run["error"])
+        else:
+            groups.setdefault(group, []).append((result, run["cost_usd"]))
     print("| Condition | Model | Errors that count | Found | Not found "
           "| Repeats the error | Other failure | Cost (USD) |")
     print("|---|---|---|---|---|---|---|---|")
-    total = costs_not_known = 0
     for (condition, model), rows in sorted(groups.items()):
         n = len(rows)
         found, repeats, other = (sum(r[0][i] for r in rows) for i in range(3))
         cost = sum(r[1] or 0 for r in rows)
-        costs_not_known += sum(r[1] is None for r in rows)
-        total += cost
         print(f"| {condition} | {model} | {n} | {found} ({100 * found / n:.0f} %) | {n - found} "
               f"| {repeats} | {other} | {cost:.2f} |")
     print(f"\nAll {len(folders)} runs together: {total:.2f} USD.")
     if costs_not_known:
         print(f"The cost of {costs_not_known} runs is not known, and it is not in the sum.")
+    for (condition, model, cause), failed in sorted(failures.items()):
+        print(f"Failed or stopped for {condition}, {model}: {len(failed)} runs ({', '.join(failed)}), {cause}")
+    if failures:
+        print("These runs are in no row. If their cost is known, it is in the sum. " + run2.HOW_TO_REPEAT)
     with open(os.path.join(ROOT, "errors", "counts.json")) as f:
         planned = [error for error, decision in json.load(f).items() if decision["counts"]]
-    for (condition, model), present in sorted(errors.items()):
-        missing = [error for error in planned if error not in present]
+    for condition, model in sorted({run[:2] for run in run2.plan()} | set(errors)):
+        missing = [error for error in planned if error not in errors.get((condition, model), ())]
         if missing:
             print(f"Missing for {condition}, {model}: {len(missing)} of {len(planned)} runs "
                   f"({', '.join(missing)}).")

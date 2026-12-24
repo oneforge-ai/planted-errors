@@ -36,7 +36,7 @@ run() { # run <suite> [<patch>]: exit code 0 if the suite passes
 
 for suite in "$@"; do
     folder=$(dirname "$(readlink -f "$suite")")
-    [ "$(basename "$folder")" != work ] || folder=$(dirname "$folder")
+    [ "$(basename "$folder")" != work ] || [ "$folder" = /work ] || folder=$(dirname "$folder")
     name=$(basename "$folder")
     if ! run "$suite"; then
         printf '%s\tcorrect\tno-score\n' "$name"

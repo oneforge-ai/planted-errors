@@ -3,12 +3,13 @@ import os
 import shutil
 import signal
 import subprocess
+import sys
 import tempfile
 import time
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TOOLS = ("git python3 env sh date sleep mkdir cp cat dirname basename touch kill readlink").split()
+TOOLS = ("git python3 env sh date sleep mkdir cp cat dirname basename touch readlink").split()
 RESULT = """touch test_suite.py
 echo '{"type":"result","subtype":"success","total_cost_usd":0.05}'"""
 
@@ -24,7 +25,7 @@ class AgentTest(unittest.TestCase):
         self.bin = os.path.join(self.top, "bin")
         os.mkdir(self.bin)
         for tool in TOOLS:
-            os.symlink(shutil.which(tool), os.path.join(self.bin, tool))
+            os.symlink(sys.executable if tool == "python3" else shutil.which(tool), os.path.join(self.bin, tool))
         self.log = os.path.join(self.top, "log")
         self.env = {"PATH": self.bin, "LOG": self.log, "HOME": self.top}
 
