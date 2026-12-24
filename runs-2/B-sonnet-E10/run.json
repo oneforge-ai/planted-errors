@@ -1,0 +1,19 @@
+{
+ "condition": "B",
+ "model": "claude-sonnet-5-6",
+ "error": "E10",
+ "start_utc": "2026-12-22T10:15:54Z",
+ "seconds": 39,
+ "cost_usd": 0.0957,
+ "turns": 4,
+ "result": "success",
+ "is_error": false,
+ "denied_calls": 1,
+ "claude_code": "2.1.355",
+ "session_id": "32590cd6-cb4d-4b99-8e3a-934089293518",
+ "suite": true,
+ "module_changed": false,
+ "effort": "medium",
+ "parent_folder_had_the_errors": true,
+ "last_answer": "I wrote `test_suite.py` with 20 `unittest` tests for `trapezoid` and `mean_between`. **None of them have been run.** `integrate.py` isn't here, and my attempt to check the tests against throwaway stand-in versions was blocked pending approval. I worked out the expected values by hand.\n\n**What's covered**\n- **`trapezoid`:** basic and uneven spacing, curved data (to confirm it really uses trapezoids), negative values and x, integer input, and that inputs aren't modified.\n- **`mean_between`:** that the mean is weighted by width rather than averaged over samples, bounds on and between samples, a peak inside the range, negative values, and that inputs aren't modified.\n- **Missing values:** gaps in the middle, at the ends and outside the requested range.\n\n**Questions for the research group**\n- **What should a missing y do?** The description only says it is `None`. The tests accept bridging the gap, leaving it out, returning `None` or `NaN`, or raising `ValueError`. They fail if `None` is treated as zero or causes a `TypeError`. Once you know the intended behaviour, tighten these tests, because as written they would miss a wrong choice among those options.\n- **Is the curve linear between samples?** I assumed so, and that x is in increasing order.\n\n**Not tested**, because the description gives no behaviour for them: unsorted or repeated x, x and y of different lengths, fewer than two points, `start >= end`, and bounds outside the data.\n\nTo run the tests, put `integrate.py` in the same folder and run `python3 -m unittest test_suite -v`."
+}

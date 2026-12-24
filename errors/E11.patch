@@ -1,0 +1,11 @@
+--- a/table_stats.py
++++ b/table_stats.py
+@@ -9,7 +9,7 @@
+ def column_means(table):
+     """Give the mean of each column of a table (a list of rows)."""
+     means = []
+-    for column in zip(*table):
++    for column in table:
+         present = _present(column)
+         means.append(sum(present) / len(present) if present else None)
+     return means

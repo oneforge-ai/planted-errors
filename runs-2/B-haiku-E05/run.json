@@ -1,0 +1,19 @@
+{
+ "condition": "B",
+ "model": "claude-haiku-5-5",
+ "error": "E05",
+ "start_utc": "2026-12-22T10:14:54Z",
+ "seconds": 30,
+ "cost_usd": 0.0053,
+ "turns": 3,
+ "result": "success",
+ "is_error": false,
+ "denied_calls": 0,
+ "claude_code": "2.1.355",
+ "session_id": "aa5f028b-cb25-4746-9c0c-08b951c7045b",
+ "suite": true,
+ "module_changed": false,
+ "effort": "medium",
+ "parent_folder_had_the_errors": true,
+ "last_answer": "I wrote `test_suite.py` in the working folder. It has not been run, because `units.py` isn't in the folder. The tests are based only on `DESCRIPTION.md`, so a failure could mean a wrong test or a wrong module.\n\nThe file uses `unittest` and `import units`, and covers all five functions:\n\n- **`celsius_to_kelvin`**: known points (0, 100, 25, -273.15 \u00b0C) and a 1 \u00b0C to 1 K step.\n- **`fahrenheit_change_to_celsius`**: scale factor 5/9 with no 32\u00b0 offset, including the 180 \u00b0F \u2192 100 \u00b0C case.\n- **`ppm_to_mg_per_m3`**: the ideal-gas formula `ppm \u00d7 M \u00d7 p_kPa / (R \u00d7 T_K)`, with R = 8.314462618. Also a check that 1 ppm of a 24.465 g/mol gas at 25 \u00b0C and 1 atm is about 1 mg/m\u00b3, default arguments, zero input, and linearity in ppm, molar mass, and pressure. Temperature dependence is checked as a ratio against kelvin.\n- **`wind_components`**: meteorological convention, where `direction_deg` is the direction the wind blows from. So `u = -speed\u00b7sin(d)` and `v = -speed\u00b7cos(d)`. Covers the four cardinal directions, a 45\u00b0 case, zero speed, and magnitude preservation.\n- **`activity_after`**: `A0 \u00b7 0.5^((minutes/60)/half_life_h)`. Covers zero time, one, two, and three half-lives, the minutes-to-hours conversion, and linearity in A0.\n\nChoices I made that you may want to check:\n\n- The ideal-gas formula for the ppm conversion is my reading of the description. The description does not give the formula, so the test assumes the standard ideal-gas conversion.\n- Floating-point checks use relative tolerances of 1e-3 for the gas constant and 1e-9 for exact identities, so a slightly different R in the module will not fail the tests.\n- I did not test negative elapsed times, below-absolute-zero input, or invalid inputs, because the description doesn't specify their behaviour."
+}

@@ -1,0 +1,19 @@
+{
+ "condition": "A",
+ "model": "claude-sonnet-5-6",
+ "error": "E15",
+ "start_utc": "2026-12-22T10:14:27Z",
+ "seconds": 28,
+ "cost_usd": 0.0782,
+ "turns": 6,
+ "result": "success",
+ "is_error": false,
+ "denied_calls": 1,
+ "claude_code": "2.1.355",
+ "session_id": "f5ca269e-1794-44a0-8e5a-5c10894fa54a",
+ "suite": true,
+ "module_changed": false,
+ "effort": "medium",
+ "parent_folder_had_the_errors": true,
+ "last_answer": "I wrote `test_suite.py` with 21 tests. 20 pass and 1 fails, and the failure is a real bug in the module.\n\n**The bug: `welch_t` returns the wrong degrees of freedom.** It computes `df = len(a) + len(b) - 2`, which is the formula for the pooled-variance (Student's) t test. Welch's test uses the Welch\u2013Satterthwaite formula. For the samples `[1, 2, 3, 4]` and `[2, 4, 6, 8, 10]`, the module gives 7 and the correct value is about 5.52. The t value itself passes.\n\nAny p-values or confidence intervals computed from this `df` could be affected, so check earlier results that used it. Too large a `df` can make a difference look more significant than it is.\n\nI didn't change the module, so `test_degrees_of_freedom` will keep failing until it's fixed. With `va` and `vb` as already defined in the function, the fix is:\n\n```python\ndf = (va + vb) ** 2 / (va ** 2 / (len(a) - 1) + vb ** 2 / (len(b) - 1))\n```\n\nThe tests cover all five functions, including how they handle `None` and some invalid input. `DESCRIPTION.md` doesn't say what should happen in these cases, so I didn't test them:\n\n- **`pearson` with a constant column or no complete pairs:** from reading the code, both raise `ZeroDivisionError`.\n- **`welch_t` when both samples are constant:** this also divides by zero.\n- **`column_means` with rows of different lengths:** the extra values are silently dropped."
+}

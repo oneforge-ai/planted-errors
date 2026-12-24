@@ -1,0 +1,11 @@
+--- a/units.py
++++ b/units.py
+@@ -23,7 +23,7 @@
+ def wind_components(speed, direction_deg):
+     """Give (u, v) of a wind that blows from direction_deg."""
+     angle = math.radians(direction_deg)
+-    u = -speed * math.sin(angle)
++    u = speed * math.sin(angle)
+     v = -speed * math.cos(angle)
+     return u, v
+ 

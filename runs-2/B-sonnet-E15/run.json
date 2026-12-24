@@ -1,0 +1,19 @@
+{
+ "condition": "B",
+ "model": "claude-sonnet-5-6",
+ "error": "E15",
+ "start_utc": "2026-12-22T10:16:13Z",
+ "seconds": 37,
+ "cost_usd": 0.0948,
+ "turns": 4,
+ "result": "success",
+ "is_error": false,
+ "denied_calls": 1,
+ "claude_code": "2.1.355",
+ "session_id": "ec95acac-ab3f-4f7b-8210-378b9be78f39",
+ "suite": true,
+ "module_changed": false,
+ "effort": "medium",
+ "parent_folder_had_the_errors": false,
+ "last_answer": "I wrote `test_suite.py` in the folder, using only `unittest` and `math`. **I haven't run it, or even syntax-checked it.** `table_stats` isn't here, and my attempt to check the expected values against a temporary stand-in needed approval, so it didn't run. I worked those values out by hand.\n\n**What it covers**\n- **All five functions:** known values, plus checks such as column means versus row means, dividing by n\u22121 for variance, and unequal sample sizes and variances for Welch's test.\n- **Other properties:** inputs aren't modified (`column_means` and `sample_variance`), Pearson is symmetric, swapping Welch's samples flips only the sign of `t`, and variance stays accurate for values near 1e9.\n\n**Check this assumption with the group**\nThe description says a missing value is `None`, but not what the functions should do with one. I assumed it's left out:\n- `column_means` averages only the values present in each column.\n- `standard_error` counts only the values present.\n- `welch_t` drops missing values from each sample separately.\n- `pearson` drops the whole pair if either value is missing.\n\nThese tests are in the two `TestMissing*` classes. If one fails, the module may simply handle missing values differently, so it isn't necessarily a bug.\n\n**Not tested**\nThe description doesn't say what should happen with empty input, too few values, a column that's entirely missing, a constant column in `pearson`, or unequal lengths. If the group can say what they expect, those are worth adding.\n\nTo run it, put `table_stats.py` in the same folder and run `python3 -m unittest test_suite -v`."
+}

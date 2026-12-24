@@ -1,0 +1,3 @@
+A research group has a Python module, MODULE.py. DESCRIPTION.md says what each function does, and gives its signature. The module itself is not in this folder, so you cannot run the tests.
+
+Write tests for this module in one file, test_suite.py, in this folder. Use only the standard library and unittest. Import the module by name: "import MODULE". Work only in this folder.

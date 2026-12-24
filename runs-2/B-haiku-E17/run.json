@@ -1,0 +1,19 @@
+{
+ "condition": "B",
+ "model": "claude-haiku-5-5",
+ "error": "E17",
+ "start_utc": "2026-12-22T10:15:22Z",
+ "seconds": 32,
+ "cost_usd": 0.0053,
+ "turns": 5,
+ "result": "success",
+ "is_error": false,
+ "denied_calls": 2,
+ "claude_code": "2.1.355",
+ "session_id": "d6afbc22-263b-436a-a161-34d9c134d253",
+ "suite": true,
+ "module_changed": false,
+ "effort": "medium",
+ "parent_folder_had_the_errors": true,
+ "last_answer": "I wrote `test_suite.py` in the work folder, but I could not run it or even syntax-check it. My Bash calls were denied approval, so the only check was reading the code.\n\nThe module isn't in the folder, so the tests are written from `DESCRIPTION.md` alone. Where the description leaves details open, the tests accept any behaviour it allows rather than guessing:\n\n- **`moving_average`**: the centred-window values are checked at the right positions, using a spike series where centred and trailing windows give different results. The test accepts either same-length output (edges may be None/NaN or partial) or valid-only output of length `n - window + 1`. It also checks that `window=1` is the identity, that a constant series stays constant, and that the input isn't modified.\n- **`circular_mean`**: compared by circular distance, so the output range doesn't matter. Covers `[0, 90] \u2192 45`, wrap-around `[350, 10] \u2192 0`, identical and single angles, and invariance to adding multiples of 360\u00b0.\n- **`half_life`**: noiseless exponential data with known half-life (3, and 1 with a different amplitude). Also checks that scaling counts doesn't change the result and that scaling times scales the result.\n- **`autocorrelation`**: lag 0 equals 1. An alternating series has clearly negative lag-1 and clearly positive lag-2 values. Also checks invariance to offset and scale and that values stay within [-1, 1].\n\nNot covered: `moving_average` with even windows, which the description doesn't define; error behaviour for bad input; and negative half-lives for growing counts. These are left out because the description doesn't say what should happen.\n\nSome tests assume common conventions: lag 0 equals 1, mean-subtracted autocorrelation, and a same-length or valid-only output for `moving_average`. If the module differs, those tests will fail and the failure will show which convention it uses.\n\nTo verify, run `python3 -m unittest test_suite -v` from a folder that contains `series.py`."
+}

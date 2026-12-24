@@ -1,0 +1,8 @@
+--- a/integrate.py
++++ b/integrate.py
+@@ -36,4 +36,4 @@
+     inner = [p for p in points if start < p[0] < end]
+     curve = [(start, _value_at(points, start))] + inner + [(end, _value_at(points, end))]
+     area = trapezoid([p[0] for p in curve], [p[1] for p in curve])
+-    return area / (end - start)
++    return area / (points[-1][0] - points[0][0])

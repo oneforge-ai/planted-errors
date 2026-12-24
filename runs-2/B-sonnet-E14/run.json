@@ -1,0 +1,19 @@
+{
+ "condition": "B",
+ "model": "claude-sonnet-5-6",
+ "error": "E14",
+ "start_utc": "2026-12-22T10:16:10Z",
+ "seconds": 26,
+ "cost_usd": 0.0636,
+ "turns": 3,
+ "result": "success",
+ "is_error": false,
+ "denied_calls": 0,
+ "claude_code": "2.1.355",
+ "session_id": "8311427f-9997-40bd-8b57-eec7ea4c1a77",
+ "suite": true,
+ "module_changed": false,
+ "effort": "medium",
+ "parent_folder_had_the_errors": false,
+ "last_answer": "I wrote `test_suite.py` with 29 `unittest` tests covering all five functions. All 29 pass against a throwaway reference version of `table_stats.py` that I wrote and then deleted. That checks the tests and their expected values, but says nothing about your module.\n\n**Check this assumption first:** `DESCRIPTION.md` says a missing value is `None`, but not what the functions should do with one. The tests expect missing values to be skipped:\n\n| Function | How `None` is expected to be handled |\n|---|---|\n| `column_means` | skipped within its own column only |\n| `sample_variance`, `standard_error` | skipped, and not counted in n |\n| `welch_t` | skipped separately in each sample |\n| `pearson` | the whole (x, y) pair is dropped |\n\nIf your module is meant to raise an error or return `None` instead, change the missing-value tests.\n\n**What else the tests check:**\n- Known values for each function, including n\u22121 in the variance and the Welch degrees of freedom with unequal sample sizes.\n- Zero is not treated as missing.\n- `column_means` and `sample_variance` don't change their input.\n- `sample_variance` stays accurate for values near 1e9. A simple \"sum of squares minus square of the sum\" formula would probably fail this one.\n\n**Not tested**, because the description doesn't define the behaviour: empty input, a column that is entirely missing, too few values, zero variance in `pearson` or in both `welch_t` samples, and unequal lengths.\n\nTo run it, put `table_stats.py` in the same folder and run `python3 -m unittest test_suite`."
+}

@@ -1,0 +1,19 @@
+{
+ "condition": "B",
+ "model": "claude-sonnet-5-6",
+ "error": "E17",
+ "start_utc": "2026-12-22T10:16:19Z",
+ "seconds": 58,
+ "cost_usd": 0.1443,
+ "turns": 4,
+ "result": "success",
+ "is_error": false,
+ "denied_calls": 1,
+ "claude_code": "2.1.355",
+ "session_id": "bf2273b9-02e8-4f50-93e9-38948c6a3e64",
+ "suite": true,
+ "module_changed": false,
+ "effort": "medium",
+ "parent_folder_had_the_errors": false,
+ "last_answer": "I wrote `test_suite.py` with 25 `unittest` tests covering all four functions. **None of them have been run.** `series.py` isn't here, and my command to check the tests against stand-in implementations needed approval and didn't run. The expected values are worked out by hand.\n\n| Function | What's tested |\n|---|---|\n| `moving_average` | Known values, centring, window of 1, even windows, input left unchanged |\n| `circular_mean` | Wrap-around at 0\u00b0 and 180\u00b0, vector mean rather than arithmetic mean, angles beyond 360\u00b0 |\n| `half_life` | Exact decay, uneven spacing, offset start times, time units, noisy data |\n| `autocorrelation` | Lag 0, a periodic signal, a short known case, offset and scale invariance, input left unchanged |\n\n`DESCRIPTION.md` leaves some behaviour open, so please confirm these with the group:\n\n- **Moving average edges:** the output can be the same length as the input, or only the full windows. Edge values aren't checked. With full-windows-only output, a centred and a trailing average give the same numbers, so the tests can't tell them apart.\n- **Even windows:** the centre may be off by half a point either way.\n- **Angle range:** both 0 to 360 and -180 to 180 pass.\n- **Autocorrelation:** it must remove the mean and equal 1 at lag 0. Dividing by `n`, dividing by `n - lag`, and Pearson correlation of the overlapping parts are all accepted.\n- **Not tested:** empty input, zero or negative counts, a window or lag longer than the series, and angles that cancel out (such as 0\u00b0 and 180\u00b0).\n\nIf the group settles any of these, the matching tests can be made stricter. To run the tests, put `series.py` in the same folder and run `python3 -m unittest test_suite -v`. If a test fails, check whether it's a real bug or a convention I didn't allow for."
+}

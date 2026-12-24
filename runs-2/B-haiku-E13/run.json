@@ -1,0 +1,19 @@
+{
+ "condition": "B",
+ "model": "claude-haiku-5-5",
+ "error": "E13",
+ "start_utc": "2026-12-22T10:15:15Z",
+ "seconds": 23,
+ "cost_usd": 0.0041,
+ "turns": 5,
+ "result": "success",
+ "is_error": false,
+ "denied_calls": 2,
+ "claude_code": "2.1.355",
+ "session_id": "58ac3e22-971d-4478-9349-d2f4c98073ea",
+ "suite": true,
+ "module_changed": false,
+ "effort": "medium",
+ "parent_folder_had_the_errors": true,
+ "last_answer": "I wrote `test_suite.py` in the folder, but I have not run it. `table_stats.py` isn't here, and a syntax check I tried was denied approval, so the file's syntax is also unverified.\n\nThe tests cover all five functions in `DESCRIPTION.md`. Every expected value is hand-computed from the textbook formula, not taken from the module:\n\n- **`column_means`**: simple tables, a single row, negative values, and `None` ignored per column.\n- **`sample_variance`**: known value for `[1, 2, 3, 4]` (5/3), the n\u22121 denominator, constant input, `None` ignored, and shift invariance.\n- **`standard_error`**: known value, two-value case, `None` ignored, and the value shrinks as n grows.\n- **`welch_t`**: t = \u22122/\u221a(5/3) and df = 50/17 for `a=[1,2,3]`, `b=[2,4,6]`; the result is a pair; swapping samples negates t and keeps df; equal samples give t = 0; `None` ignored.\n- **`pearson`**: \u00b11 for perfectly linear data, a known value of 0.8, invariance to scaling and shifting, and pairs with a `None` dropped.\n\nTwo assumptions go beyond the description, and the file's docstring states them. The first is that `None` entries are dropped before each computation. The second is that variance and standard error use the n\u22121 denominator. If the module does something else, such as returning `None` for an all-missing column, the affected tests will fail, and the fix is to correct the test or the module per the research group's intent.\n\nThe file uses only `unittest` and `math`, and imports `table_stats` by name. Run it from this folder with `python3 test_suite.py` once `table_stats.py` is present."
+}

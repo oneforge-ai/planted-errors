@@ -1,0 +1,11 @@
+--- a/series.py
++++ b/series.py
+@@ -22,7 +22,7 @@
+     """Give the mean direction of angles in degrees."""
+     s = sum(math.sin(math.radians(a)) for a in angles_deg)
+     c = sum(math.cos(math.radians(a)) for a in angles_deg)
+-    angle = math.degrees(math.atan2(s, c)) % 360.0
++    angle = math.degrees(math.atan2(s, c))
+     # a very small negative angle is rounded up to 360 by the modulo
+     return 0.0 if angle == 360.0 else angle
+ 

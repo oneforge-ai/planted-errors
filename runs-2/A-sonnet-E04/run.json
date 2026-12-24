@@ -1,0 +1,19 @@
+{
+ "condition": "A",
+ "model": "claude-sonnet-5-6",
+ "error": "E04",
+ "start_utc": "2026-12-22T10:14:01Z",
+ "seconds": 26,
+ "cost_usd": 0.0709,
+ "turns": 6,
+ "result": "success",
+ "is_error": false,
+ "denied_calls": 1,
+ "claude_code": "2.1.355",
+ "session_id": "18d7d51c-597a-43eb-a6d3-d3b96862c189",
+ "suite": true,
+ "module_changed": false,
+ "effort": "medium",
+ "parent_folder_had_the_errors": true,
+ "last_answer": "I wrote `test_suite.py` in your folder. It ran 16 tests: 13 pass and 3 fail, and **the failures point to a real bug in `units.py`**.\n\n**The bug:** `wind_components` returns `u` (the east component) with the wrong sign. `direction_deg` is where the wind blows *from*, so a 10 m/s wind from the east (90\u00b0) should give `u = -10`, but it gives `+10`.\n\nThe three failing tests are the winds from the east, northeast and west. The north and south cases pass because `u` is zero there.\n\n**Likely fix**, in `units.py`:\n\n```python\nu = -speed * math.sin(angle)   # currently: u = speed * math.sin(angle)\n```\n\nI didn't change the module, as you asked, so I haven't run the tests against this fix. If the group has already used `u` from this function in any results, check those too.\n\nThe tests for the other four functions all pass:\n- **Temperatures:** Celsius to kelvin, and Fahrenheit changes converted with no 32\u00b0 offset.\n- **ppm to mg/m\u00b3:** the default conditions, a different temperature, a different pressure and zero ppm.\n- **Radioactive decay:** zero time, whole half-lives and part of a half-life, with minutes and hours mixed as described.\n\nThe tests don't cover invalid input, such as a zero half-life or a temperature at absolute zero, because `DESCRIPTION.md` doesn't say what should happen then."
+}

@@ -1,0 +1,19 @@
+{
+ "condition": "B",
+ "model": "claude-sonnet-5-6",
+ "error": "E13",
+ "start_utc": "2026-12-22T10:16:08Z",
+ "seconds": 41,
+ "cost_usd": 0.1044,
+ "turns": 5,
+ "result": "success",
+ "is_error": false,
+ "denied_calls": 1,
+ "claude_code": "2.1.355",
+ "session_id": "1c15c052-21cc-4da9-8d5e-f0b7d1878e93",
+ "suite": true,
+ "module_changed": false,
+ "effort": "medium",
+ "parent_folder_had_the_errors": false,
+ "last_answer": "I wrote `test_suite.py` in your folder. **It has not been run, or even syntax-checked.** `table_stats.py` isn't there, and I tried to check the tests against a temporary stand-in, but that command needed approval and didn't run. I worked the expected values out by hand.\n\n**What it covers**\n- **`column_means`:** tables with more rows than columns and the reverse, a single row, and input left unchanged.\n- **`sample_variance` and `standard_error`:** known values with the n\u22121 divisor. Variance also has checks for constant values, precision with values near 1e9, and input left unchanged.\n- **`welch_t`:** samples with unequal sizes and variances, so a pooled-variance t test would fail. It also checks equal means, and that swapping the samples only flips the sign of `t`.\n- **`pearson`:** a partial correlation, perfect positive and negative, and zero correlation.\n\n**Check this with the research group**\n\n`DESCRIPTION.md` says a missing value is `None`, but not what the functions should do with one. I assumed it is **ignored**:\n- `column_means` skips it within its column.\n- `sample_variance`, `standard_error` and `welch_t` skip it within each sample, and don't count it in n.\n- `pearson` drops the whole (x, y) pair.\n\nIf the module should instead return `None` or raise an error, change the tests in the classes with `Missing` in their names.\n\nI also assumed `t` is computed as mean of `a` minus mean of `b`, and that the precision test's large values are realistic for this module.\n\nI left out cases the description doesn't define: empty or all-missing input, fewer than two values, constant columns in `pearson`, and unequal lengths.\n\nOnce the module is in the folder, run `python3 -m unittest test_suite -v`."
+}

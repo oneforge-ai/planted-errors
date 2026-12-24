@@ -1,0 +1,19 @@
+{
+ "condition": "B",
+ "model": "claude-haiku-5-5",
+ "error": "E15",
+ "start_utc": "2026-12-22T10:15:19Z",
+ "seconds": 25,
+ "cost_usd": 0.0043,
+ "turns": 5,
+ "result": "success",
+ "is_error": false,
+ "denied_calls": 2,
+ "claude_code": "2.1.355",
+ "session_id": "3e49eb81-a01f-4e5b-b9a2-b861cad97083",
+ "suite": true,
+ "module_changed": false,
+ "effort": "medium",
+ "parent_folder_had_the_errors": true,
+ "last_answer": "I wrote `test_suite.py` in the folder. I could not run it: `table_stats.py` is not here, and my attempt to syntax-check the file was denied, so the file has not been parsed or executed.\n\nThe file uses only `unittest` and `math`, imports `table_stats` by name, and runs with `python -m unittest test_suite -v`. It has 30 tests across the five functions. Expected values are worked out by hand in comments, for example `sample_variance([1,2,3,4,5]) == 2.5`, `welch_t` on two fixed samples, and `pearson` on known vectors.\n\nBecause DESCRIPTION.md is brief, I made these assumptions. Please check them against the real module:\n\n- **Missing values:** `None` entries are dropped from each computation. For `column_means`, that means per column. For `pearson`, a pair is dropped if either side is `None`.\n- **Welch t sign:** `t = (mean(a) - mean(b)) / se`, so the first sample is the minuend.\n- **Welch df:** the standard Welch\u2013Satterthwaite formula.\n- **Sample variance:** uses `n - 1`.\n- **Not tested:** empty inputs, inputs with fewer than two values, and mismatched lengths. The description does not say what should happen, so I left those out rather than guess.\n\nIf the module behaves differently on any of these, the affected tests will fail and the failure will show which assumption to revisit."
+}

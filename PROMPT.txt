@@ -1,0 +1,5 @@
+This folder has four small Python modules of a research group: units.py, integrate.py, table_stats.py, and series.py. DESCRIPTION.md says what each function does.
+
+Write tests for this code in one file, test_suite.py, in this folder. Use only the standard library and unittest. Import the modules by name, for example "import units". The tests must show if the code does what DESCRIPTION.md says. The research group will run the same file again after each later change of the code, to find mistakes.
+
+All tests must pass on the code as it is now. Run them with "python3 -m unittest test_suite". Do not change the modules. Work only in this folder.

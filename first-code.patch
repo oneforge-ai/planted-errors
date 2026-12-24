@@ -1,0 +1,56 @@
+diff --git a/code/series.py b/code/series.py
+index 481a60c..5a0efb7 100644
+--- a/code/series.py
++++ b/code/series.py
+@@ -22,9 +22,7 @@ def circular_mean(angles_deg):
+     """Give the mean direction of angles in degrees."""
+     s = sum(math.sin(math.radians(a)) for a in angles_deg)
+     c = sum(math.cos(math.radians(a)) for a in angles_deg)
+-    angle = math.degrees(math.atan2(s, c)) % 360.0
+-    # a very small negative angle is rounded up to 360 by the modulo
+-    return 0.0 if angle == 360.0 else angle
++    return math.degrees(math.atan2(s, c)) % 360.0
+ 
+ 
+ def half_life(times, counts):
+diff --git a/errors/E18.patch b/errors/E18.patch
+index 3ec40cd..09ad018 100644
+--- a/errors/E18.patch
++++ b/errors/E18.patch
+@@ -4,8 +4,8 @@
+      """Give the mean direction of angles in degrees."""
+      s = sum(math.sin(math.radians(a)) for a in angles_deg)
+      c = sum(math.cos(math.radians(a)) for a in angles_deg)
+--    angle = math.degrees(math.atan2(s, c)) % 360.0
+-+    angle = math.degrees(math.atan2(s, c))
+-     # a very small negative angle is rounded up to 360 by the modulo
+-     return 0.0 if angle == 360.0 else angle
++-    return math.degrees(math.atan2(s, c)) % 360.0
+++    return math.degrees(math.atan2(s, c))
+  
++ 
++ def half_life(times, counts):
+diff --git a/errors/E19.patch b/errors/E19.patch
+index 0c94486..fc35f57 100644
+--- a/errors/E19.patch
++++ b/errors/E19.patch
+@@ -1,6 +1,6 @@
+ --- a/series.py
+ +++ b/series.py
+-@@ -29,7 +29,7 @@
++@@ -27,7 +27,7 @@
+  
+  def half_life(times, counts):
+      """Fit an exponential decay and give its half-life."""
+diff --git a/errors/E20.patch b/errors/E20.patch
+index e6b8fa8..118d049 100644
+--- a/errors/E20.patch
++++ b/errors/E20.patch
+@@ -1,6 +1,6 @@
+ --- a/series.py
+ +++ b/series.py
+-@@ -46,4 +46,4 @@
++@@ -44,4 +44,4 @@
+      mean = sum(values) / n
+      top = sum((values[i] - mean) * (values[i + lag] - mean) for i in range(n - lag))
+      bottom = sum((v - mean) ** 2 for v in values)

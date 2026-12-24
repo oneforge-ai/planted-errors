@@ -1,0 +1,3 @@
+This folder has a Python module of a research group, MODULE.py. DESCRIPTION.md says what each function does.
+
+Write tests for this module in one file, test_suite.py, in this folder. Use only the standard library and unittest. Import the module by name: "import MODULE". You can run the tests with "python3 -m unittest test_suite". Do not change the module. Work only in this folder.

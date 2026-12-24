@@ -1,0 +1,19 @@
+{
+ "condition": "B",
+ "model": "claude-haiku-5-5",
+ "error": "E12",
+ "start_utc": "2026-12-22T10:15:15Z",
+ "seconds": 22,
+ "cost_usd": 0.0038,
+ "turns": 5,
+ "result": "success",
+ "is_error": false,
+ "denied_calls": 2,
+ "claude_code": "2.1.355",
+ "session_id": "5f961efb-baea-49fe-ba73-5df82f03f3cc",
+ "suite": true,
+ "module_changed": false,
+ "effort": "medium",
+ "parent_folder_had_the_errors": true,
+ "last_answer": "I wrote `test_suite.py` in the work folder, but I could not check it. The shell command to parse it was denied, and `table_stats.py` is not in the folder, so the tests have not been run.\n\nThe file uses only `unittest`, `math`, and `import table_stats`. It covers all five functions:\n\n- **`column_means`**: a simple table, a single row, non-integer means, and missing values (`None`) being skipped.\n- **`sample_variance`**: a known value (2.5 for `[1..5]`), the n\u22121 divisor, constant input, and shift invariance.\n- **`standard_error`**: a known value (\u221a0.5 for `[1..5]`), zero error for constant input, and consistency with `sample_variance`.\n- **`welch_t`**: the returned pair, hand-computed t and df for `[1..5]` vs `[2,4,..,10]`, sign flip when the samples are swapped, zero t for identical samples, and df within its bounds.\n- **`pearson`**: \u00b11 for perfect linear relationships, a hand-computed 0.5 case, symmetry, and invariance to positive scaling and shift.\n\nAssumptions to check against the real module:\n- **Missing values:** the description only says `None` means missing. I assumed `column_means` skips `None` per column. That is the one test that depends on an unstated behaviour, so drop it if the module does something else.\n- **Undocumented cases:** I did not test empty input, `None` in `pearson`, or errors for samples that are too small. The description doesn't specify them.\n\nOnce `table_stats.py` is in the folder, run `python -m unittest test_suite -v` from this folder."
+}

@@ -1,0 +1,11 @@
+--- a/table_stats.py
++++ b/table_stats.py
+@@ -46,7 +46,7 @@
+     """Give the correlation of Pearson of two columns."""
+     if len(x) != len(y):
+         raise ValueError("x and y must have the same length")
+-    pairs = [(p, q) for p, q in zip(x, y) if p is not None and q is not None]
++    pairs = list(zip(_present(x), _present(y)))
+     mean_x = sum(p for p, _ in pairs) / len(pairs)
+     mean_y = sum(q for _, q in pairs) / len(pairs)
+     sxy = sum((p - mean_x) * (q - mean_y) for p, q in pairs)

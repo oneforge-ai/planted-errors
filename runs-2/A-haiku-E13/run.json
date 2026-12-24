@@ -1,0 +1,19 @@
+{
+ "condition": "A",
+ "model": "claude-haiku-5-5",
+ "error": "E13",
+ "start_utc": "2026-12-22T10:13:50Z",
+ "seconds": 22,
+ "cost_usd": 0.0042,
+ "turns": 4,
+ "result": "success",
+ "is_error": false,
+ "denied_calls": 0,
+ "claude_code": "2.1.355",
+ "session_id": "567b4f9d-cd60-4431-bb98-75ece628daa6",
+ "suite": true,
+ "module_changed": false,
+ "effort": "medium",
+ "parent_folder_had_the_errors": true,
+ "last_answer": "I wrote `test_suite.py` in the folder. It has 21 tests, and 6 fail. The failures all come from one bug in `table_stats.py`, which I did not change.\n\n**The bug:** `sample_variance` divides the sum of squared deviations by `n`, not `n - 1`. DESCRIPTION.md asks for the sample variance, which uses `n - 1`. For example, `sample_variance([1, 2, 3, 4])` returns 1.25 instead of 5/3. The error carries into two other functions:\n\n- `standard_error` (2 failing tests): it uses the wrong variance.\n- `welch_t` (1 failing test): its `t` is wrong because it uses the same variance. For the test case I used, it returns -2.0 instead of -\u221a3.\n\nThe failing tests:\n- `SampleVarianceTest`: `test_known_value`, `test_missing_values_are_skipped`, `test_two_values`\n- `StandardErrorTest`: `test_known_value`, `test_missing_values_are_skipped`\n- `WelchTTest`: `test_known_values`\n\nThe other 15 tests pass. They cover `column_means` (including missing values and an all-missing column), `pearson` (perfect \u00b11, a known value, missing values, and length mismatch), the `welch_t` df and sign checks, and the `sample_variance` error cases.\n\nThe expected values were worked out by hand from the DESCRIPTION.md definitions, not copied from the module's output. The `welch_t` df value (75/17) matches the textbook formula, so only the variance is wrong there.\n\nRun the tests with `python3 -m unittest test_suite` from this folder. The 6 failures will go away once `sample_variance` divides by `n - 1`."
+}

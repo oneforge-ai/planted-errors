@@ -1,0 +1,19 @@
+{
+ "condition": "A",
+ "model": "claude-haiku-5-5",
+ "error": "E16",
+ "start_utc": "2026-12-22T10:13:52Z",
+ "seconds": 31,
+ "cost_usd": 0.0057,
+ "turns": 5,
+ "result": "success",
+ "is_error": false,
+ "denied_calls": 1,
+ "claude_code": "2.1.355",
+ "session_id": "1fd6fe43-adaa-4da8-831e-c229899543c0",
+ "suite": true,
+ "module_changed": false,
+ "effort": "medium",
+ "parent_folder_had_the_errors": true,
+ "last_answer": "I wrote `test_suite.py` in the folder. It has 24 tests, and 23 pass. One fails because of a bug in `table_stats.py`.\n\n**The bug:** `pearson` drops `None` from `x` and `y` separately, so pairs get misaligned when the two columns have missing values in different rows. For `x = [None, 5, 2, 8]` and `y = [1, 1, 5, 2]`, the correct complete pairs are (5, 1), (2, 5), (8, 2), giving r \u2248 -0.7206. The module returns 0.8660, because it pairs 5 with 1, 2 with 1, and 8 with 5. The fix is to build the pairs first and then drop any pair that contains a `None`. I did not change the module, as you asked. The failing test is `PearsonTest.test_pairs_with_missing_value_are_dropped_together`, and it will pass once the fix is in.\n\n**What the tests cover:**\n- `column_means`: basic columns, `None` ignored, an all-missing column giving `None`, an empty table.\n- `sample_variance`: a known value, `None` ignored, constant values, two values, and `ValueError` with fewer than two present values.\n- `standard_error`: a known value, `None` not counted as an observation, and `ValueError` for too few values.\n- `welch_t`: equal samples giving t = 0 and df = 8, hand-computed t and df, sign of t, `None` ignored, unequal sizes and variances, and `ValueError` for too few values.\n- `pearson`: perfect positive and negative correlation, a known value of 0.8, `None` handling (the failing one), and `ValueError` on a length mismatch.\n\nThe expected values are hand-computed from the formulas in `DESCRIPTION.md`, not taken from the module's output.\n\nRun it with `python3 -m unittest test_suite` from the folder."
+}

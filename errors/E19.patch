@@ -1,0 +1,11 @@
+--- a/series.py
++++ b/series.py
+@@ -29,7 +29,7 @@
+ 
+ def half_life(times, counts):
+     """Fit an exponential decay and give its half-life."""
+-    logs = [math.log(c) for c in counts]
++    logs = [math.log10(c) for c in counts]
+     n = len(times)
+     mean_t = sum(times) / n
+     mean_l = sum(logs) / n

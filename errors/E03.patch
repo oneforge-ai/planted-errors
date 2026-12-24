@@ -1,0 +1,11 @@
+--- a/units.py
++++ b/units.py
+@@ -14,7 +14,7 @@
+     return delta_f * 5.0 / 9.0
+ 
+ 
+-def ppm_to_mg_per_m3(ppm, molar_mass, t_c=25.0, p_kpa=101.325):
++def ppm_to_mg_per_m3(ppm, molar_mass, t_c=20.0, p_kpa=101.325):
+     """Convert a gas mixing ratio in ppm to a mass concentration in mg/m3."""
+     # ppm * 1e-6 * (p_kpa * 1000) / (R T) * molar_mass * 1000: the powers cancel
+     return ppm * molar_mass * p_kpa / (GAS_CONSTANT * celsius_to_kelvin(t_c))

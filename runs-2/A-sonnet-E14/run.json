@@ -1,0 +1,19 @@
+{
+ "condition": "A",
+ "model": "claude-sonnet-5-6",
+ "error": "E14",
+ "start_utc": "2026-12-22T10:14:26Z",
+ "seconds": 28,
+ "cost_usd": 0.0754,
+ "turns": 6,
+ "result": "success",
+ "is_error": false,
+ "denied_calls": 1,
+ "claude_code": "2.1.355",
+ "session_id": "e612517c-65c0-464b-8671-7d345bfab3a0",
+ "suite": true,
+ "module_changed": false,
+ "effort": "medium",
+ "parent_folder_had_the_errors": true,
+ "last_answer": "I wrote `test_suite.py` with 18 tests. 17 pass and 1 fails, and the failure is a real bug in the module.\n\n**The bug:** `standard_error` counts missing values in `n`. The variance is computed from the present values only, but it's then divided by `len(values)`, which includes the `None` entries.\n\nFor `[1, None, 3, None, 5]`:\n\n| | n used | result |\n|---|---|---|\n| Expected | 3 | 2/\u221a3 \u2248 1.1547 |\n| Actual | 5 | 2/\u221a5 \u2248 0.8944 |\n\nSo any data with gaps gets a standard error that is too small. If the group has reported standard errors from such data, those are worth rechecking. The likely fix is to use `len(_present(values))` as `n`. I didn't change the module, so `test_missing_values_do_not_count_in_n` will keep failing until it's fixed.\n\n**What the tests cover:**\n- **All five functions:** normal results, checked against values worked out by hand.\n- **Missing values:** each function is tested with `None` in its input.\n- **Error cases:** too few values for the variance, standard error and Welch's t, and unequal lengths for `pearson`.\n\n**Not tested:** `DESCRIPTION.md` doesn't say what should happen in these cases, so I didn't assume an answer:\n- **Ragged tables:** `column_means` silently drops the extra cells in longer rows.\n- **Constant input:** `pearson` on a constant column, or `welch_t` on two constant samples, raises `ZeroDivisionError`.\n- **No complete pairs:** `pearson` also raises `ZeroDivisionError` here."
+}

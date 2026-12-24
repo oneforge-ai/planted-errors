@@ -1,0 +1,22 @@
+{
+"E01": {"counts": true, "why": "0 degrees Celsius is 273.15 K by definition"},
+"E02": {"counts": true, "why": "the description says a change, and a change has no offset of 32"},
+"E03": {"counts": false, "why": "the description does not name the default state, and both 20 and 25 degrees Celsius are in use"},
+"E04": {"counts": true, "why": "the description says east component, and the direction that the wind blows from"},
+"E05": {"counts": true, "why": "the description gives hours and minutes"},
+"E06": {"counts": true, "why": "the trapezoid rule adds each interval"},
+"E07": {"counts": true, "why": "the rule uses the step of each interval, and x is an argument"},
+"E08": {"counts": false, "why": "the description does not say how to close a gap: to join the neighbours, to leave out the gap, and to give an error are all in use"},
+"E09": {"counts": true, "why": "an integral from a high x to a low x has the opposite sign"},
+"E10": {"counts": true, "why": "a mean between start and end is divided by end - start"},
+"E11": {"counts": true, "why": "the description says each column, and that the table is a list of rows"},
+"E12": {"counts": true, "why": "a mean with missing values divides by the number of the values that are present"},
+"E13": {"counts": true, "why": "the sample variance divides by n - 1"},
+"E14": {"counts": true, "why": "n of a standard error is the number of the values that are present"},
+"E15": {"counts": true, "why": "the test of Welch has the degrees of freedom of Welch and Satterthwaite"},
+"E16": {"counts": true, "why": "a correlation needs the two values of one row"},
+"E17": {"counts": true, "why": "the description says centred"},
+"E18": {"counts": false, "why": "the description does not give the range: -90 and 270 are the same direction"},
+"E19": {"counts": true, "why": "the half-life of a decay does not depend on the base of the logarithm"},
+"E20": {"counts": false, "why": "the two normalizations are both in use, and the description does not name one"}
+}

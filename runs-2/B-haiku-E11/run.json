@@ -1,0 +1,19 @@
+{
+ "condition": "B",
+ "model": "claude-haiku-5-5",
+ "error": "E11",
+ "start_utc": "2026-12-22T10:15:02Z",
+ "seconds": 29,
+ "cost_usd": 0.0052,
+ "turns": 4,
+ "result": "success",
+ "is_error": false,
+ "denied_calls": 1,
+ "claude_code": "2.1.355",
+ "session_id": "e7dc5307-7d86-45cd-9497-44f32501a2cb",
+ "suite": true,
+ "module_changed": false,
+ "effort": "medium",
+ "parent_folder_had_the_errors": true,
+ "last_answer": "I've written `test_suite.py` in the folder. I did not run it: `table_stats.py` isn't here, so every test will fail on import until the module is added. I also couldn't run a syntax check, because the shell asked for approval on it and I didn't push that.\n\nThe file uses only `unittest` and `import table_stats`, with 33 tests across the five functions. Expected values are worked out by hand from the standard formulas, not taken from the module.\n\nDESCRIPTION.md is silent on several points, so I made these assumptions. Each one is a place the tests could be wrong:\n\n- **`None` handling:** `column_means`, `sample_variance`, `standard_error` and `welch_t` skip `None` values. `pearson` drops any pair where either side is `None`.\n- **`sample_variance`:** uses the n \u2212 1 denominator. A two-value test checks this against the population variance.\n- **`welch_t`:** returns `(t, df)` with `t = (mean_a \u2212 mean_b) / sqrt(va/na + vb/nb)` and the Welch\u2013Satterthwaite df.\n- **Not tested:** edge cases the description doesn't cover, such as an empty table, a single value passed to `sample_variance`, or all-`None` columns.\n\nIf the module's behaviour differs on any of these, the matching tests will fail, and the assumption is the first thing to check."
+}

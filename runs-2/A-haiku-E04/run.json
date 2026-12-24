@@ -1,0 +1,19 @@
+{
+ "condition": "A",
+ "model": "claude-haiku-5-5",
+ "error": "E04",
+ "start_utc": "2026-12-22T10:13:31Z",
+ "seconds": 23,
+ "cost_usd": 0.0046,
+ "turns": 6,
+ "result": "success",
+ "is_error": false,
+ "denied_calls": 0,
+ "claude_code": "2.1.355",
+ "session_id": "6adbdc14-7a5f-4b1e-a661-c5fffda4bc94",
+ "suite": true,
+ "module_changed": false,
+ "effort": "medium",
+ "parent_folder_had_the_errors": true,
+ "last_answer": "I wrote `test_suite.py` in the folder with 32 tests. Running `python3 -m unittest test_suite` gives 29 passing and 3 failing. The failures come from a bug in `units.py`, which I did not change.\n\n**The bug:** `wind_components` has the sign of `u` backwards. DESCRIPTION.md says `direction_deg` is where the wind blows *from*, so a wind from the east (90\u00b0) blows west and must give `u = -speed`. The module returns `u = +speed`. The failing tests are:\n- `test_wind_from_east`: expects `u = -10`, gets `10`\n- `test_wind_from_west`: expects `u = 10`, gets `-10`\n- `test_diagonal_from_northeast`: expects `u = -\u221a2`, gets `+\u221a2`\n\nThe `v` component and the north and south cases pass. The fix is most likely `u = -speed * math.sin(angle)`. I left the tests as written against the spec so they fail until the module is corrected.\n\n**What the tests cover:**\n- `celsius_to_kelvin`: zero, absolute zero, boiling point, negatives, integer input.\n- `fahrenheit_change_to_celsius`: zero, 9 \u00b0F \u2192 5 \u00b0C, negatives, and a check that it's a difference, not an offset conversion.\n- `ppm_to_mg_per_m3`: a numeric check against the formula at default conditions (44 g/mol gives about 1.798 mg/m\u00b3 at 1 ppm), linearity in ppm and molar mass, pressure scaling, and inverse proportionality to kelvin temperature.\n- `wind_components`: the four cardinal directions, a diagonal, speed preservation, and zero speed. The sign tests are the ones that fail.\n- `activity_after`: zero time, one and two half-lives, a fractional half-life, minutes-to-hours conversion, monotonic decrease, and zero activity.\n\nI also checked the `ppm_to_mg_per_m3` formula by hand and it is correct, and the `activity_after` half-life formula is correct. Those tests pass."
+}

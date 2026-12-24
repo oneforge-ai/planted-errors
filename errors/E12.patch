@@ -1,0 +1,11 @@
+--- a/table_stats.py
++++ b/table_stats.py
+@@ -11,7 +11,7 @@
+     means = []
+     for column in zip(*table):
+         present = _present(column)
+-        means.append(sum(present) / len(present) if present else None)
++        means.append(sum(present) / len(column) if present else None)
+     return means
+ 
+ 

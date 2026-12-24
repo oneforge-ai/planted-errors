@@ -1,0 +1,13 @@
+--- a/series.py
++++ b/series.py
+@@ -9,8 +9,8 @@
+     half = window // 2
+     result = []
+     for i in range(len(values)):
+-        first = i - half
+-        last = i + half
++        first = i - 2 * half
++        last = i
+         if first < 0 or last >= len(values):
+             result.append(None)
+         else:

@@ -1,0 +1,19 @@
+{
+ "condition": "B",
+ "model": "claude-sonnet-5-6",
+ "error": "E12",
+ "start_utc": "2026-12-22T10:16:00Z",
+ "seconds": 41,
+ "cost_usd": 0.1019,
+ "turns": 7,
+ "result": "success",
+ "is_error": false,
+ "denied_calls": 2,
+ "claude_code": "2.1.355",
+ "session_id": "12a526e3-ffec-4711-a2b4-546c40e79acb",
+ "suite": true,
+ "module_changed": false,
+ "effort": "medium",
+ "parent_folder_had_the_errors": false,
+ "last_answer": "I wrote `test_suite.py` with unittest tests for all five functions. **None of the tests have been run.** `table_stats.py` isn't here, and my attempt to check them against a throwaway stand-in implementation was blocked because it needed approval. I deleted the temporary script.\n\n**What's covered**\n- **Normal results:** hand-worked values, including the n\u22121 denominator, Welch's unequal-variance degrees of freedom and the sign of t.\n- **Missing values:** skipped values, zeros not treated as missing, and pairs staying aligned in `pearson`.\n- **Edge cases:** too few values, constant columns, a column with no values, and precision with large numbers. Some functions also have a check that the input isn't changed.\n\n**Assumptions to confirm with the group**\n\n`DESCRIPTION.md` says a missing value is `None`, but not what to do with one. A failure in these areas may mean my assumption differs from their intent rather than that the code has a bug:\n\n- **Missing values:** they are left out, and n counts only the values present.\n- **`column_means`:** each column skips its own missing values; whole rows aren't dropped.\n- **`pearson`:** a pair is dropped if either value is missing.\n- **`welch_t`:** t is computed as mean(a) \u2212 mean(b).\n- **Undefined results** (such as the variance of one value): `None`, NaN, `ValueError` or an arithmetic error all pass, but a number fails.\n\nAn empty table and columns of different lengths aren't tested, because the description gives no basis for an expected result.\n\nTo run the tests, put `table_stats.py` in the same folder and run:\n\n```\npython3 -m unittest test_suite -v\n```"
+}

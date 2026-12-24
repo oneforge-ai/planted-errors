@@ -1,0 +1,11 @@
+--- a/table_stats.py
++++ b/table_stats.py
+@@ -27,7 +27,7 @@
+ 
+ def standard_error(values):
+     """Give the standard error of the mean."""
+-    n = len(_present(values))
++    n = len(values)
+     return math.sqrt(sample_variance(values) / n)
+ 
+ 

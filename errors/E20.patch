@@ -1,0 +1,8 @@
+--- a/series.py
++++ b/series.py
+@@ -46,4 +46,4 @@
+     mean = sum(values) / n
+     top = sum((values[i] - mean) * (values[i + lag] - mean) for i in range(n - lag))
+     bottom = sum((v - mean) ** 2 for v in values)
+-    return top / bottom
++    return (top / (n - lag)) / (bottom / n)

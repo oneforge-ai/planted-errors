@@ -1,0 +1,11 @@
+--- a/table_stats.py
++++ b/table_stats.py
+@@ -38,7 +38,7 @@
+     va = sample_variance(a) / len(a)
+     vb = sample_variance(b) / len(b)
+     t = (sum(a) / len(a) - sum(b) / len(b)) / math.sqrt(va + vb)
+-    df = (va + vb) ** 2 / (va ** 2 / (len(a) - 1) + vb ** 2 / (len(b) - 1))
++    df = len(a) + len(b) - 2
+     return t, df
+ 
+ 

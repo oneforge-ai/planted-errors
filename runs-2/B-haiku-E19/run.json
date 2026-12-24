@@ -1,0 +1,19 @@
+{
+ "condition": "B",
+ "model": "claude-haiku-5-5",
+ "error": "E19",
+ "start_utc": "2026-12-22T10:15:23Z",
+ "seconds": 45,
+ "cost_usd": 0.0079,
+ "turns": 7,
+ "result": "success",
+ "is_error": false,
+ "denied_calls": 2,
+ "claude_code": "2.1.355",
+ "session_id": "8e929769-bae0-4530-98b9-64f0a0a004a2",
+ "suite": true,
+ "module_changed": false,
+ "effort": "medium",
+ "parent_folder_had_the_errors": true,
+ "last_answer": "I wrote `test_suite.py` in the folder, with 22 unittest tests covering all four functions. I could not run it, because `series.py` isn't in the folder and my attempt to syntax-check the file was blocked by a permission prompt. The file is unverified.\n\n**What the tests check**\n\n- **`moving_average`**: window 1 returns the input unchanged; a constant series gives the same constant; a centred window of 3 on `[1,2,3,4,5]` yields 2, 3, 4 in the interior; a linear series with window 5 is checked at its centre; a spike is spread symmetrically.\n- **`circular_mean`**: identical angles; wrap-around across 0 and 180 (`[350, 10]` gives 0, not 180); angles outside 0\u2013360; rotation equivariance. Results are compared by circular distance, so `0` and `360` count as equal.\n- **`half_life`**: exact recovery from noiseless exponential decay (half-lives 5 and 2.5); invariance to count scaling; the result scales with the time unit (minutes to seconds multiplies it by 60).\n- **`autocorrelation`**: lag 0 equals 1; an alternating series flips sign with lag; a sine wave peaks at its period; |r| \u2264 1; invariance to shift and scale.\n\n**Choices I made where DESCRIPTION.md is open**\n\n- `moving_average` output length: the tests accept either `n - window + 1` (valid-only) or `n` (full length). The spike test branches on which one it gets.\n- `autocorrelation` normalisation: one test assumes the common biased estimator, `sum(d_t\u00b7d_{t+k}) / sum(d_t\u00b2)`, with hand-computed values 0.4 and -0.1 for `[1,2,3,4,5]`. If the group uses a different convention, that test will fail and should be adjusted.\n- `half_life` tolerances are 1e-3 or tighter, which assumes an exact fit on noiseless data.\n- Empty inputs, error handling, and even windows are not tested, because the description does not specify them.\n\nOnce `series.py` is in the folder, run `python3 -m unittest test_suite -v` from this folder. A failure in the `moving_average` or `autocorrelation` tests may just reflect one of the conventions above rather than a bug."
+}

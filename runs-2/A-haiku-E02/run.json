@@ -1,0 +1,19 @@
+{
+ "condition": "A",
+ "model": "claude-haiku-5-5",
+ "error": "E02",
+ "start_utc": "2026-12-22T10:13:31Z",
+ "seconds": 21,
+ "cost_usd": 0.0043,
+ "turns": 4,
+ "result": "success",
+ "is_error": false,
+ "denied_calls": 0,
+ "claude_code": "2.1.355",
+ "session_id": "e3e33534-972f-4081-ac25-099d841ab971",
+ "suite": true,
+ "module_changed": false,
+ "effort": "medium",
+ "parent_folder_had_the_errors": true,
+ "last_answer": "I wrote `test_suite.py` in the folder. It has 34 tests, and 29 pass. The 5 that fail all test `fahrenheit_change_to_celsius`, and they fail because of a bug in `units.py`, not in the tests.\n\n**The bug:** `fahrenheit_change_to_celsius` computes `(delta_f - 32) * 5 / 9`. The 32 is the offset for converting an absolute temperature. A temperature *change* has no offset, so the correct formula is `delta_f * 5 / 9`. DESCRIPTION.md says this function converts a change. Right now:\n- 0 \u00b0F change returns -17.78 instead of 0\n- 9 \u00b0F change returns -12.78 instead of 5\n- -18 \u00b0F change returns -27.78 instead of -10\n\nThe other four failures in that class are the same bug. The fix is to drop the `- 32.0`. I did not change the module, as you asked.\n\n**What the other functions cover:**\n- **`celsius_to_kelvin`:** freezing, absolute zero, boiling, negative and fractional inputs, and that it is a pure offset.\n- **`ppm_to_mg_per_m3`:** a known reference value (1000 ppm CO\u2082 \u2248 1.80 g/m\u00b3), the formula at default and explicit conditions, and linearity in ppm, molar mass, and pressure. I checked the module's formula by hand against the units and it is right.\n- **`wind_components`:** the direction is where the wind comes from, so wind from north gives `(0, -speed)`, and similar checks for the other cardinal directions and 45\u00b0. Also zero speed, preserved magnitude, and 360\u00b0 wrapping.\n- **`activity_after`:** zero time, one and two half-lives, a check that minutes are converted to hours, a fractional half-life, and a monotonic decrease.\n\nRun with `python3 -m unittest test_suite` from the folder. I did not commit anything, since this folder is not a git repository."
+}

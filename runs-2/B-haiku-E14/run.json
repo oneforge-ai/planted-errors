@@ -1,0 +1,19 @@
+{
+ "condition": "B",
+ "model": "claude-haiku-5-5",
+ "error": "E14",
+ "start_utc": "2026-12-22T10:15:19Z",
+ "seconds": 37,
+ "cost_usd": 0.0067,
+ "turns": 7,
+ "result": "success",
+ "is_error": false,
+ "denied_calls": 4,
+ "claude_code": "2.1.355",
+ "session_id": "8bf3344a-3a53-4780-bb1c-93e1a94942a6",
+ "suite": true,
+ "module_changed": false,
+ "effort": "medium",
+ "parent_folder_had_the_errors": true,
+ "last_answer": "I wrote `test_suite.py` in the work folder, but I have not run it. I could not verify it: writing a reference implementation to a scratch directory and running the suite were both refused, and a read-only syntax check was also blocked pending approval.\n\nThe file has 40 tests in five `unittest.TestCase` classes, one per function, using only the standard library and `import table_stats`.\n\n- **`column_means`**: simple tables, a single row, `None` skipped per column, and negative/fractional values.\n- **`sample_variance`**: `[1..5]` gives 2.5 (n\u22121 denominator), constant input gives 0, shift invariance, scaling by c\u00b2 and `None` skipping.\n- **`standard_error`**: `sqrt(0.5)` for `[1..5]`, a two-value case, constant input and `None` skipping.\n- **`welch_t`**: checks that the result is a `(t, df)` tuple, plus two cases I worked out by hand. For `[1..5]` vs `[2,4,\u2026,10]`, t = \u22123/\u221a2.5 and df = 6.25/1.0625. For `[1..5]` vs `[3..7]`, t = \u22122 and df = 8. Also sign flip when swapping samples, df symmetry and `None` skipping.\n- **`pearson`**: \u00b11 for perfectly linear data, a hand-computed value of 0.5, affine invariance, symmetry, range, and dropping pairs with `None`.\n\nAssumptions to check against the real module:\n- **`None` handling is inferred.** DESCRIPTION.md says only that a missing value is `None`. The tests assume `None` entries are skipped, and that `pearson` drops any pair where either value is `None`. If the module does something else, those tests will fail for that reason.\n- **Edge cases are not tested.** DESCRIPTION.md doesn't say what happens with empty input, one value for the variance, or a zero-variance column in `pearson`, so I didn't assert anything about them.\n- **Tolerances.** Floating-point checks use `assertAlmostEqual` with 7 decimal places by default, and 9 where I compare against closed-form constants.\n\nTo run it, put it next to `table_stats.py` and run `python3 -m unittest test_suite -v`. If you approve the earlier commands, I can retry the syntax check or the reference-implementation run."
+}

@@ -1,0 +1,19 @@
+{
+ "condition": "A",
+ "model": "claude-haiku-5-5",
+ "error": "E17",
+ "start_utc": "2026-12-22T10:13:53Z",
+ "seconds": 25,
+ "cost_usd": 0.0047,
+ "turns": 6,
+ "result": "success",
+ "is_error": false,
+ "denied_calls": 0,
+ "claude_code": "2.1.355",
+ "session_id": "78897d10-d6db-4b2e-82a7-d162c9eb6e32",
+ "suite": true,
+ "module_changed": false,
+ "effort": "medium",
+ "parent_folder_had_the_errors": true,
+ "last_answer": "I wrote `test_suite.py` in the folder with 29 unittest tests. 26 pass and 3 fail. The failures are a real bug in `series.py`, which I did not change.\n\n**The bug:** `moving_average` computes a trailing window, not the centred window that DESCRIPTION.md asks for. The window for index `i` covers `values[i-2*half : i+1]`, so the average sits at the end of the window instead of the middle. For example, `moving_average([1, 2, 3, 4, 5], 3)` returns `[None, None, 2.0, 3.0, 4.0]` where the centred result should be `[None, 2.0, 3.0, 4.0, None]`. The three failing tests are:\n- `test_centred_window_of_three`\n- `test_centred_window_of_five`\n- `test_constant_series_is_unchanged_in_middle`\n\n**What the passing tests cover:**\n- `moving_average`: window 1 returns the input, output length matches input, a window larger than the series gives all `None`, and even, zero, and negative windows raise `ValueError`.\n- `circular_mean`: a simple mean, wrap-around across 0\u00b0, a single angle, negative angles normalised into [0, 360), and a result in range.\n- `half_life`: exact exponential decays (half-life 3 and 0.5), scale of counts not affecting the result, the time unit being kept, growth giving a negative value, and a non-positive count raising.\n- `autocorrelation`: lag 0 gives 1.0, hand-checked values at lags 1 and 2, the lag being in points, an alternating series being negative at lag 1, and lags of `n` or below 0 raising.\n\n**Notes:**\n- One of my first expectations was wrong. I had written 185\u00b0 as the mean of [170, 190, 200]; the correct value is about 186.7\u00b0. I fixed the test, not the module.\n- `circular_mean([0, 180])` has no defined direction. The test only checks that a float comes back.\n- I did not test `half_life` with zero-variance times or `autocorrelation` on a constant series, because DESCRIPTION.md does not say what they should return.\n\nRun with `python3 -m unittest test_suite`. Fixing the trailing-window bug in `moving_average` would make the three failing tests pass."
+}

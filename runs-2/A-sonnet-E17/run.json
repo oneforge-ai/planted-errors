@@ -1,0 +1,19 @@
+{
+ "condition": "A",
+ "model": "claude-sonnet-5-6",
+ "error": "E17",
+ "start_utc": "2026-12-22T10:14:38Z",
+ "seconds": 21,
+ "cost_usd": 0.0559,
+ "turns": 4,
+ "result": "success",
+ "is_error": false,
+ "denied_calls": 1,
+ "claude_code": "2.1.355",
+ "session_id": "c6bb915d-2b7e-4bb3-bd1c-db582f5b64fb",
+ "suite": true,
+ "module_changed": false,
+ "effort": "medium",
+ "parent_folder_had_the_errors": true,
+ "last_answer": "I wrote `test_suite.py` with 15 tests covering all four functions. Two of them fail because of a bug in the module, with 8 failed subtests between them; the other 13 tests pass.\n\n**The bug:** `moving_average` isn't centred, although `DESCRIPTION.md` says it should be. It averages each point with the ones *before* it (`series.py`, `first = i - 2 * half`, `last = i`), so results are shifted by half a window:\n\n| Input `[1, 2, 4, 8, 16]`, window 3 | Result |\n|---|---|\n| Expected | `[None, 2.33, 4.67, 9.33, None]` |\n| Actual | `[None, None, 2.33, 4.67, 9.33]` |\n\nThe likely fix is `first = i - half` and `last = i + half`. I didn't change the module. If the group has already used this function, check any results where the position of a peak or the timing of a change matters.\n\nI also tried rerunning the suite with a centred version swapped in, to confirm those two tests then pass. That command needed approval and didn't run, so their expected values are checked only by hand.\n\n**What the tests cover:**\n- **`moving_average`:** centring, window of 1, window longer than the series, empty input and invalid windows.\n- **`circular_mean`:** wrap-around at 0/360, negative angles and angles over 360.\n- **`half_life`:** exact and noisy decay, and the unit of `times`.\n- **`autocorrelation`:** known values and invalid lags.\n\n**Not tested, because the description doesn't say what should happen:**\n- the mean of directions that cancel out, such as 0\u00b0 and 180\u00b0\n- zero or negative counts, or constant counts, in `half_life`\n- a constant series in `autocorrelation`\n- empty input, apart from `moving_average`"
+}

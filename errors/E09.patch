@@ -1,0 +1,11 @@
+--- a/integrate.py
++++ b/integrate.py
+@@ -15,7 +15,7 @@
+     for i in range(len(points) - 1):
+         x0, y0 = points[i]
+         x1, y1 = points[i + 1]
+-        step = x1 - x0
++        step = abs(x1 - x0)
+         total += step * (y0 + y1) / 2.0
+     return total
+ 

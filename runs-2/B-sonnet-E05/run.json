@@ -1,0 +1,19 @@
+{
+ "condition": "B",
+ "model": "claude-sonnet-5-6",
+ "error": "E05",
+ "start_utc": "2026-12-22T10:15:37Z",
+ "seconds": 42,
+ "cost_usd": 0.1126,
+ "turns": 5,
+ "result": "success",
+ "is_error": false,
+ "denied_calls": 2,
+ "claude_code": "2.1.355",
+ "session_id": "c4049998-edb8-47fd-9f1e-0f19cbb63161",
+ "suite": true,
+ "module_changed": false,
+ "effort": "medium",
+ "parent_folder_had_the_errors": true,
+ "last_answer": "I wrote `test_suite.py` in the folder, but **I haven't run it**. `units.py` isn't there, and the command I tried, which would have checked the tests against a temporary stand-in, needed approval and didn't run. I checked some of the expected values by hand.\n\nIt has 15 test methods, several of which loop over multiple cases:\n\n| Function | What's checked | Mistakes it is designed to catch |\n|---|---|---|\n| `celsius_to_kelvin` | Known points, including absolute zero and \u221240 | Using 273 instead of 273.15 |\n| `fahrenheit_change_to_celsius` | Positive, negative and zero changes | Subtracting 32 from a temperature *change* |\n| `ppm_to_mg_per_m3` | Defaults, varied temperature and pressure, argument order, zero | A fixed molar volume, or ignoring temperature or pressure |\n| `wind_components` | Cardinal and oblique directions, calm | Flipped sign, swapped `u` and `v`, degrees treated as radians |\n| `activity_after` | Zero time, whole and partial half-lives | Mixing up minutes and hours, or half-life and decay constant |\n\nChoices I made that you might change:\n\n- **Gas constant precision:** the ppm conversion allows a 0.05% relative error, so an implementation using a rounded constant such as 24.45 L/mol at 25 \u00b0C should still pass.\n- **Invalid inputs:** nothing tests negative half-lives, temperatures below absolute zero or zero pressure, because `DESCRIPTION.md` doesn't say what should happen. If the module should raise errors for these, say which and I can add tests.\n- **Input types:** the tests use single numbers only, not lists or arrays.\n\nTo run it, put `units.py` next to the test file and run `python -m unittest test_suite -v`."
+}

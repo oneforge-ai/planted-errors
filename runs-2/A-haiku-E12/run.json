@@ -1,0 +1,19 @@
+{
+ "condition": "A",
+ "model": "claude-haiku-5-5",
+ "error": "E12",
+ "start_utc": "2026-12-22T10:13:31Z",
+ "seconds": 22,
+ "cost_usd": 0.004,
+ "turns": 4,
+ "result": "success",
+ "is_error": false,
+ "denied_calls": 0,
+ "claude_code": "2.1.355",
+ "session_id": "371fe379-3bd0-4631-8725-d3e6c05e53ea",
+ "suite": true,
+ "module_changed": false,
+ "effort": "medium",
+ "parent_folder_had_the_errors": true,
+ "last_answer": "I wrote `test_suite.py` in the module folder with 24 tests. 23 pass and 1 fails, and the failure points to a bug in `table_stats.py`.\n\n**The failing test:** `test_missing_values_are_excluded_from_mean`. `column_means([[1, None], [3, 4]])` returns `[2.0, 2.0]`, but the second column's only present value is 4, so the mean should be `4.0`. The cause is in `column_means`: it sums the present values but divides by `len(column)`, which counts the `None` entries. That treats missing values as zeros. The fix is to divide by `len(present)`. I took \"missing value is `None`\" in DESCRIPTION.md to mean missing values are excluded, which is the usual convention, but I did not change the module, as you asked.\n\n**What the tests cover:**\n- `column_means`: full tables, single rows, missing values, an all-missing column (returns `None`), and an empty table.\n- `sample_variance`: a known value, constant values, missing values ignored, and `ValueError` for fewer than two values (including after dropping `None`).\n- `standard_error`: a known value, missing values using the present count, and `ValueError` for too few values.\n- `welch_t`: hand-computed `t` and degrees of freedom, sign flip when swapping samples, missing values ignored, identical samples giving `t = 0`, and `df` within its theoretical bounds.\n- `pearson`: perfect positive and negative correlation, a hand-computed value, pairs with a missing value dropped, and `ValueError` on length mismatch.\n\nI did not test `pearson` on zero-variance input. The module currently raises `ZeroDivisionError` there, and DESCRIPTION.md doesn't say what should happen, so I left that case out rather than guess.\n\nRun with `python3 -m unittest test_suite` from the folder. The folder is not a git repository, so I did not commit anything."
+}

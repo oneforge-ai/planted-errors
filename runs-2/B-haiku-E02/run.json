@@ -1,0 +1,19 @@
+{
+ "condition": "B",
+ "model": "claude-haiku-5-5",
+ "error": "E02",
+ "start_utc": "2026-12-22T10:14:48Z",
+ "seconds": 34,
+ "cost_usd": 0.0061,
+ "turns": 5,
+ "result": "success",
+ "is_error": false,
+ "denied_calls": 1,
+ "claude_code": "2.1.355",
+ "session_id": "6facab80-7b7f-4191-9e68-95d8e1ae690c",
+ "suite": true,
+ "module_changed": false,
+ "effort": "medium",
+ "parent_folder_had_the_errors": true,
+ "last_answer": "I wrote `test_suite.py` in the folder. I could not run it: `units.py` is not here, and the shell check I tried to run for syntax was refused, so the file is unverified.\n\nThe tests are written from DESCRIPTION.md only, using `unittest` and the standard library, with `import units`. They cover:\n\n- **`celsius_to_kelvin`**: known points (0, 100, \u2212273.15, \u221240 \u00b0C) and that it is a pure +273.15 offset.\n- **`fahrenheit_change_to_celsius`**: the \u00d75/9 scaling with no offset, including that 32 \u00b0F as a change is 17.8 \u00b0C, not 0 \u00b0C.\n- **`ppm_to_mg_per_m3`**: checked against an ideal-gas reference (ppm \u00d7 p \u00d7 M / (R\u00b7T) \u00d7 1000), a sanity value for air at standard conditions (about 1.18 mg/m\u00b3 per ppm), linearity in ppm, molar mass and pressure, the 1/T dependence in kelvin, and that the defaults match explicit `t_c=25.0, p_kpa=101.325`.\n- **`wind_components`**: the \"wind blows from\" convention (from north gives v = \u2212speed, from east gives u = \u2212speed, and so on), a 45\u00b0 case, zero speed, magnitude equal to speed, and 360\u00b0 equal to 0\u00b0.\n- **`activity_after`**: halving per half-life, a partial half-life (0.5^0.5), that elapsed time is in minutes and the half-life in hours, and zero or zero-initial-activity edge cases.\n\nChoices I made where the description was open:\n\n- **Wind sign convention**: I took the meteorological reading (blowing *from* the direction), so 0\u00b0 means the wind comes from the north and v is negative.\n- **Gas constant**: the ppm tests use R = 8.314462618 with a 0.1% relative tolerance, so a different R or a 22.4 L/mol shortcut would still pass.\n- **Error cases**: the description does not say how invalid input is handled, so I did not test for exceptions.\n\nTo run them: `python -m unittest test_suite` from this folder, alongside `units.py`. If anything fails, the most likely cause is the ppm tolerance or the wind sign convention, and the failure output will show which."
+}

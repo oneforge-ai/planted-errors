@@ -1,0 +1,19 @@
+{
+ "condition": "B",
+ "model": "claude-haiku-5-5",
+ "error": "E16",
+ "start_utc": "2026-12-22T10:15:19Z",
+ "seconds": 35,
+ "cost_usd": 0.0063,
+ "turns": 6,
+ "result": "success",
+ "is_error": false,
+ "denied_calls": 2,
+ "claude_code": "2.1.355",
+ "session_id": "71f3d81d-078f-4f4b-9b45-34ccb6280e1b",
+ "suite": true,
+ "module_changed": false,
+ "effort": "medium",
+ "parent_folder_had_the_errors": true,
+ "last_answer": "I wrote `test_suite.py` in the work folder. It has 27 tests across the five functions, using only `unittest` and `import table_stats`. I could not run it: `table_stats.py` is not in the folder, and my attempt to run a Python check for the expected values was refused by the approval gate. So every expected value was worked out by hand, and the file has not been executed.\n\n**What the tests cover**\n\n- **`column_means`:** a simple table, a single row, floats, and `None` entries left out of each column's mean.\n- **`sample_variance`:** a known value using n\u22121, constant data, shift invariance, and `None` skipped.\n- **`standard_error`:** a known value (\u221a0.5 for `[1..5]`), constant data, and `None` skipped.\n- **`welch_t`:** an equal-size case giving (\u22122, 8), an unequal-size case with t = \u22123\u00b7\u221a(6/7) and df = 392/41, the sign flipping when the samples are swapped, identical samples giving t = 0, and `None` skipped.\n- **`pearson`:** perfect positive and negative correlation, a known value of 0.8, symmetry, invariance to scaling and shifting, and pairs with a `None` dropped.\n\n**Choices I made where the description is silent**\n\n- **Missing values:** I read \"a missing value is `None`\" as meaning `None` entries are left out of the calculation. For `pearson`, a pair is dropped if either side is `None`. If the module does something else (for example, raises an error or propagates `None`), the `None` tests will fail and need updating.\n- **Expected values:** all come from the standard textbook formulas: n\u22121 variance, SE = \u221a(s\u00b2/n), Welch's t and Satterthwaite df, and the Pearson r.\n- **Return shapes:** I assumed `column_means` returns a list and `welch_t` returns a 2-element sequence. I did not test behaviour on empty input, since the description does not say what should happen there.\n\nOnce `table_stats.py` is in the folder, run `python3 -m unittest test_suite -v` from that folder to check the tests against the real module."
+}

@@ -1,0 +1,19 @@
+{
+ "condition": "A",
+ "model": "claude-haiku-5-5",
+ "error": "E15",
+ "start_utc": "2026-12-22T10:13:51Z",
+ "seconds": 21,
+ "cost_usd": 0.0038,
+ "turns": 4,
+ "result": "success",
+ "is_error": false,
+ "denied_calls": 0,
+ "claude_code": "2.1.355",
+ "session_id": "9dc488a9-17a8-40c2-8da1-b9e5c235b1b5",
+ "suite": true,
+ "module_changed": false,
+ "effort": "medium",
+ "parent_folder_had_the_errors": true,
+ "last_answer": "I wrote `test_suite.py` in the folder with 23 tests. 22 pass and 1 fails. The module itself is unchanged.\n\n**The failure is a real bug in `welch_t`.** It returns `df = len(a) + len(b) - 2`, which is the pooled Student t df. DESCRIPTION.md asks for Welch's t test, which uses the Welch\u2013Satterthwaite df:\n\n`df = (va + vb)\u00b2 / (va\u00b2/(na\u22121) + vb\u00b2/(nb\u22121))`\n\nFor `a=[1,2,3]`, `b=[2,4,6]` the correct df is 50/17 \u2248 2.94, and the module returns 4. The t value itself is correct. I left the failing test in place so the bug stays visible until the module is fixed.\n\n**What the tests cover**\n- `column_means`: a simple table, skipping `None`, a column that is all `None` (gives `None`), and an empty table.\n- `sample_variance`: a known value, skipping `None`, constant values, and `ValueError` for fewer than two present values.\n- `standard_error`: a known value, `None` not counted in n, and `ValueError` for too few values.\n- `welch_t`: the t value, the df (currently failing), equal samples giving t = 0, `None` skipping, and `ValueError` for a too-small sample.\n- `pearson`: perfect positive and negative correlation, a known value (0.8), pairs with a `None` in either column being dropped, and `ValueError` on a length mismatch.\n\n**Not tested:** `pearson` on a constant column (it divides by zero, and DESCRIPTION.md doesn't say what should happen) and rows of unequal length in `column_means`. Both are unspecified, so I didn't pin down their behaviour.\n\nRun with: `python3 -m unittest test_suite`"
+}

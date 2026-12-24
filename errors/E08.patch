@@ -1,0 +1,11 @@
+--- a/integrate.py
++++ b/integrate.py
+@@ -5,7 +5,7 @@
+     """Drop each point whose y is missing."""
+     if len(x) != len(y):
+         raise ValueError("x and y must have the same length")
+-    return [(xi, yi) for xi, yi in zip(x, y) if yi is not None]
++    return [(xi, 0.0 if yi is None else yi) for xi, yi in zip(x, y)]
+ 
+ 
+ def trapezoid(x, y):

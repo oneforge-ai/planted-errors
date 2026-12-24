@@ -1,0 +1,11 @@
+--- a/table_stats.py
++++ b/table_stats.py
+@@ -22,7 +22,7 @@
+     if n < 2:
+         raise ValueError("at least two values are necessary")
+     mean = sum(present) / n
+-    return sum((v - mean) ** 2 for v in present) / (n - 1)
++    return sum((v - mean) ** 2 for v in present) / n
+ 
+ 
+ def standard_error(values):

@@ -1,0 +1,11 @@
+--- a/integrate.py
++++ b/integrate.py
+@@ -12,7 +12,7 @@
+     """Integrate y over x with the trapezoid rule."""
+     points = _present(x, y)
+     total = 0.0
+-    for i in range(len(points) - 1):
++    for i in range(len(points) - 2):
+         x0, y0 = points[i]
+         x1, y1 = points[i + 1]
+         step = x1 - x0

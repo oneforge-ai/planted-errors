@@ -1,0 +1,19 @@
+{
+ "condition": "B",
+ "model": "claude-sonnet-5-6",
+ "error": "E07",
+ "start_utc": "2026-12-22T10:15:44Z",
+ "seconds": 39,
+ "cost_usd": 0.0943,
+ "turns": 4,
+ "result": "success",
+ "is_error": false,
+ "denied_calls": 1,
+ "claude_code": "2.1.355",
+ "session_id": "ed4bbb15-f99d-40af-b12c-d96516c82ea4",
+ "suite": true,
+ "module_changed": false,
+ "effort": "medium",
+ "parent_folder_had_the_errors": true,
+ "last_answer": "I wrote `test_suite.py` with 20 tests covering `trapezoid`, `mean_between` and missing `y` values. **None of them have been run, not even as a syntax check.** `integrate.py` isn't here, and my attempt to try the tests against a temporary in-memory stand-in was blocked because running Python needed approval. I worked out the expected values by hand.\n\nTo run it, put `integrate.py` next to the file and use `python3 -m unittest test_suite -v`.\n\n**Please confirm the missing-value rule.** `DESCRIPTION.md` says a missing `y` is `None`, but not what either function should do with it. So those tests are deliberately lenient:\n\n- **Accepted:** bridging the gap, leaving it out, returning `None` or NaN, or raising `ValueError`. The test for a `None` well outside the requested range is stricter and expects the normal answer.\n- **Rejected:** other numbers, such as the result of counting `None` as zero, and other errors, such as the `TypeError` you get from doing arithmetic on `None`.\n\nOnce the group says which behaviour they intend, those tests should be tightened to require it.\n\n**Other assumptions to check:**\n- `x` is strictly increasing.\n- The curve is a straight line between samples, so `start` and `end` can fall between them.\n- The mean is the area under the curve from `start` to `end`, divided by `end - start`, not a plain average of the `y` samples.\n\nI didn't test unsorted or repeated `x`, mismatched lengths, fewer than two points, `start >= end`, or a range beyond the data, because the description doesn't say what should happen."
+}

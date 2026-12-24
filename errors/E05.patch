@@ -1,0 +1,9 @@
+--- a/units.py
++++ b/units.py
+@@ -30,5 +30,5 @@
+ 
+ def activity_after(activity_bq, half_life_h, elapsed_min):
+     """Give the activity of a sample after a time in minutes."""
+-    elapsed_h = elapsed_min / 60.0
++    elapsed_h = elapsed_min
+     return activity_bq * 0.5 ** (elapsed_h / half_life_h)
